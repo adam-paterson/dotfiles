@@ -11,3 +11,11 @@
   stripComponents = 2
   include = ["*/pstack/README.md", "*/pstack/docs/**", "*/pstack/agents/**"]
   targetPath = ".agents"
+
+# Neovim configuration lives in its own repository.
+[".config/nvim"]
+  type = "git-repo"
+  url = "git@github.com:adam-paterson/nvim.git"
+  refreshPeriod = "1ns"
+  clone.args = ["--branch", "main"]
+  pull.args = ["--no-rebase", "--ff-only"]

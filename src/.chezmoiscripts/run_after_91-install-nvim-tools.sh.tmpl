@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+cd {{ joinPath .chezmoi.destDir ".config/nvim" | quote }}
+{{ if .headless -}}
+git sparse-checkout set --no-cone '/*' '!/plugin/41_dotnet.lua'
+{{ else -}}
+if [ "$(git config --bool --get core.sparseCheckout || :)" = true ]; then
+    git sparse-checkout disable
+fi
+{{ end -}}
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+cd tools
+hashes=$(git hash-object --no-filters package.json package-lock.json)
+stamp=node_modules/.chezmoi-tool-manifests
+if [ -f "$stamp" ] && [ "$(cat "$stamp")" = "$hashes" ]; then
+    exit 0
+fi
+npm ci --ignore-scripts --no-audit --no-fund
+printf '%s\n' "$hashes" > "$stamp"
