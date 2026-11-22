@@ -113,6 +113,8 @@ gpt-6-astra = 4
 command = "/Users/adampaterson/node_modules/.bin/mcporter"
 args = ["--config", "/Users/adampaterson/.mcporter/mcporter.jsonc", "serve", "--stdio"]
 
+
+
 [mcp_servers.node_repl]
 args = []
 command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
@@ -156,8 +158,12 @@ url = "https://dev.thrivegroup.ai/_emdash/api/mcp"
 enabled = true
 url = "https://artifacts.adampaterson.dev/mcp"
 
+{{- $artifactToken := joinPath .chezmoi.homeDir ".config/mcp/artifact-server-token" }}
+{{- if stat $artifactToken }}
 [mcp_servers.artifacts.http_headers]
-Bearer = "as_key_key_d2ad3f24-45a9-4412-8e7e-78c79c4deb1d_VEs0_vtSnvkhr9ZqQmLZixrYQjmqAv433C_ZUKB43VM"
+# Key lives only in ~/.config/mcp/artifact-server-token, never in this repo.
+Authorization = "Bearer {{ include $artifactToken | trim }}"
+{{- end }}
 
 # =============================================================================
 # Profiles
@@ -779,3 +785,10 @@ enabled = false
 [[skills.config]]
 path = "/Users/adampaterson/.codex/skills/hatch-pet/SKILL.md"
 enabled = false
+
+[mcp_servers.plannotator-inbox]
+command = "{{ .chezmoi.homeDir }}/.local/bin/plannotator"
+args = ["inbox", "mcp"]
+
+[mcp_servers.talkto]
+url = "https://board.adampaterson.dev/mcp"
