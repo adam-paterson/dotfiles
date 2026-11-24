@@ -234,57 +234,14 @@ ctrl-alt-shift-cmd-b = [
 # Exit mode
 esc = ["mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
 
-# Move window and follow (advanced operation)
-1 = [
-  "move-node-to-workspace 1",
-  "workspace 1",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-2 = [
-  "move-node-to-workspace 2",
-  "workspace 2",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-3 = [
-  "move-node-to-workspace 3",
-  "workspace 3",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-4 = [
-  "move-node-to-workspace 4",
-  "workspace 4",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-
-# Digits 5-7 also move the window and follow it
-5 = [
-  "move-node-to-workspace 5",
-  "workspace 5",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-6 = [
-  "move-node-to-workspace 6",
-  "workspace 6",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-7 = [
-  "move-node-to-workspace 7",
-  "workspace 7",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-
-# NOTE: no Shift+digit bindings here. On the splits Shift is a home-row
-# hold and digits live on the hold-Backspace Num layer, so Shift+digit is
-# a three-way chord Vial layer-taps handle unreliably (it produced `!`
-# from the Sym layer instead of switching). Use plain digits (move +
-# follow) or the a/s/d/f/j/k/l letters below (switch) instead.
+# Select a workspace without moving its window.
+1 = ["workspace 1", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+2 = ["workspace 2", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+3 = ["workspace 3", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+4 = ["workspace 4", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+5 = ["workspace 5", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+6 = ["workspace 6", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+7 = ["workspace 7", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
 
 # Reach maintenance mode from here (then r reloads the config)
 m = [
@@ -292,64 +249,15 @@ m = [
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=maintenance",
 ]
 
-# Switch workspace by home-row letter (same gesture on every keyboard)
-a = [
-  "workspace 1",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-s = [
-  "workspace 2",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-d = [
-  "workspace 3",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-f = [
-  "workspace 4",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-j = [
-  "workspace 5",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-k = [
-  "workspace 6",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-l = [
-  "workspace 7",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-
-# Workspace navigation
-left = [
-  "workspace --wrap-around prev",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-right = [
-  "workspace --wrap-around next",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-up = [
-  "workspace --wrap-around prev",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
-down = [
-  "workspace --wrap-around next",
-  "mode main",
-  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
-]
+# Focus a neighboring window. Esc returns to typing.
+h = "focus left"
+j = "focus down"
+k = "focus up"
+l = "focus right"
+left = "focus left"
+right = "focus right"
+up = "focus up"
+down = "focus down"
 tab = [
   "workspace-back-and-forth",
   "mode main",
