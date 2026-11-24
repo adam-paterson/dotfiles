@@ -63,7 +63,7 @@ ctrl-alt-shift-cmd-l = [
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=layout",
 ]
 
-ctrl-alt-shift-cmd-a = ["mode app", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=app"]
+ctrl-alt-shift-cmd-v = ["mode app", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=app"]
 
 ctrl-alt-shift-cmd-m = [
   "mode maintenance",
@@ -145,23 +145,41 @@ d = ["resize smart +50"]
 shift-s = ["resize smart -100"]
 shift-d = ["resize smart +100"]
 
-# Join containers
-h = [
+# Cycle focus between windows (stays in mode so it repeats; esc exits)
+n = ["focus --boundaries-action wrap-around-the-workspace dfs-next"]
+p = ["focus --boundaries-action wrap-around-the-workspace dfs-prev"]
+tab = ["focus --boundaries-action wrap-around-the-workspace dfs-next"]
+
+# Focus windows (stays in mode so it repeats; esc exits)
+# Single letters, no Alt hold: same gesture on Corne, Sofle and Q1.
+h = ["focus left"]
+j = ["focus down"]
+k = ["focus up"]
+l = ["focus right"]
+
+# Move windows (stays in mode so it repeats; esc exits)
+shift-h = ["move left"]
+shift-j = ["move down"]
+shift-k = ["move up"]
+shift-l = ["move right"]
+
+# Join containers (rare and destructive: explicit Ctrl chord, exits to main)
+ctrl-h = [
   "join-with left",
   "mode main",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
 ]
-j = [
+ctrl-j = [
   "join-with down",
   "mode main",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
 ]
-k = [
+ctrl-k = [
   "join-with up",
   "mode main",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
 ]
-l = [
+ctrl-l = [
   "join-with right",
   "mode main",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
@@ -197,7 +215,7 @@ ctrl-alt-shift-cmd-l = [
   "mode layout",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=layout",
 ]
-ctrl-alt-shift-cmd-a = ["mode app", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=app"]
+ctrl-alt-shift-cmd-v = ["mode app", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=app"]
 ctrl-alt-shift-cmd-m = [
   "mode maintenance",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=maintenance",
@@ -238,6 +256,75 @@ esc = ["mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change 
 4 = [
   "move-node-to-workspace 4",
   "workspace 4",
+  "mode main",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
+]
+
+# Digits 5-7 also move the window and follow it
+5 = [
+  "move-node-to-workspace 5",
+  "workspace 5",
+  "mode main",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
+]
+6 = [
+  "move-node-to-workspace 6",
+  "workspace 6",
+  "mode main",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
+]
+7 = [
+  "move-node-to-workspace 7",
+  "workspace 7",
+  "mode main",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
+]
+
+# NOTE: no Shift+digit bindings here. On the splits Shift is a home-row
+# hold and digits live on the hold-Backspace Num layer, so Shift+digit is
+# a three-way chord Vial layer-taps handle unreliably (it produced `!`
+# from the Sym layer instead of switching). Use plain digits (move +
+# follow) or the a/s/d/f/j/k/l letters below (switch) instead.
+
+# Reach maintenance mode from here (then r reloads the config)
+m = [
+  "mode maintenance",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=maintenance",
+]
+
+# Switch workspace by home-row letter (same gesture on every keyboard)
+a = [
+  "workspace 1",
+  "mode main",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
+]
+s = [
+  "workspace 2",
+  "mode main",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
+]
+d = [
+  "workspace 3",
+  "mode main",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
+]
+f = [
+  "workspace 4",
+  "mode main",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
+]
+j = [
+  "workspace 5",
+  "mode main",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
+]
+k = [
+  "workspace 6",
+  "mode main",
+  "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
+]
+l = [
+  "workspace 7",
   "mode main",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main",
 ]
@@ -290,7 +377,7 @@ ctrl-alt-shift-cmd-l = [
   "mode layout",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=layout",
 ]
-ctrl-alt-shift-cmd-a = ["mode app", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=app"]
+ctrl-alt-shift-cmd-v = ["mode app", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=app"]
 ctrl-alt-shift-cmd-b = [
   "mode binding",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=binding"
@@ -368,7 +455,7 @@ ctrl-alt-shift-cmd-w = [
   "mode window",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=window",
 ]
-ctrl-alt-shift-cmd-a = ["mode app", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=app"]
+ctrl-alt-shift-cmd-v = ["mode app", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=app"]
 ctrl-alt-shift-cmd-m = [
   "mode maintenance",
   "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=maintenance",
