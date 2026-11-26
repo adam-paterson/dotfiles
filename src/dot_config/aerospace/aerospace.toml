@@ -243,6 +243,15 @@ esc = ["mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change 
 6 = ["workspace 6", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
 7 = ["workspace 7", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
 
+# Move the current window and follow it.
+shift-1 = ["move-node-to-workspace 1", "workspace 1", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+shift-2 = ["move-node-to-workspace 2", "workspace 2", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+shift-3 = ["move-node-to-workspace 3", "workspace 3", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+shift-4 = ["move-node-to-workspace 4", "workspace 4", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+shift-5 = ["move-node-to-workspace 5", "workspace 5", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+shift-6 = ["move-node-to-workspace 6", "workspace 6", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+shift-7 = ["move-node-to-workspace 7", "workspace 7", "mode main", "exec-and-forget sketchybar --trigger aerospace_mode_change MODE=main"]
+
 # Reach maintenance mode from here (then r reloads the config)
 m = [
   "mode maintenance",

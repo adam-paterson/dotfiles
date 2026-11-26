@@ -2,18 +2,16 @@
 "github:alvinunreal/lazyskills" = "latest"  # Terminal UI for managing agent skills
 claude = "latest"  # Claude Code terminal agent
 # Explicit backend avoids different registry defaults on different mise versions.
-"npm:@opencode/cli" = "latest"  # OpenCode terminal agent
+"npm:@opencode/cli" = { version = "latest", allow_builds = ["@opencode/cli"] }  # OpenCode terminal agent
+"npm:mcporter" = "latest"  # MCP client and local bridge
 "aqua:openai/codex" = "latest"  # Codex terminal agent
 "aqua:sigoden/aichat" = "latest"  # LLM CLI, REPL, and retrieval tools
 "npm:@caveman-ai/cli" = "latest"  # Agent wrapper, context compression, and usage metering
 "npm:@colbymchenry/codegraph" = "latest"  # Local code index and MCP server; used by mcporter
-"npm:@earendil-works/pi-coding-agent" = "latest"  # Pi terminal agent
 "npm:@tobilu/qmd" = "latest"  # Local document search; semantic search downloads models, GPU optional
-"npm:gentle-pi" = "latest"  # Gentle Shell terminal interface for Pi
 
 "cargo:plannotator-tui" = "latest"  # Terminal Markdown annotation and review
-# Browser review works remotely through port forwarding; this is not GUI-only.
-"npm:@plannotator/pi-extension" = { version = "latest", trust_policy_excludes = ["@pierre/theme@2.0.0"] }
+# Pi runtime and extension packages live in pi.toml.
 # The skills CLI is not mise-managed: the fish `skill` wrapper and
 # `skills-sync` invoke `npx --yes skills@1.9.0` directly, pinned to the CLI
 # version the lockfile workflow was verified against.

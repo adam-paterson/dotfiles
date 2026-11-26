@@ -5,6 +5,7 @@ Only fake secrets are used. The real 1Password CLI is never invoked.
 import json
 import os
 from pathlib import Path
+import pty
 import shutil
 import subprocess
 import sys
@@ -13,6 +14,18 @@ import tempfile
 SOURCE = Path(__file__).resolve().parents[1] / "src"
 TEMPLATE = SOURCE / "dot_config/private_fish/private_conf.d/1password.fish.tmpl"
 FISH = shutil.which("fish")
+
+
+def run_fish(args, env, tty=False):
+    if not tty:
+        return subprocess.run(args, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10)
+    master, slave = pty.openpty()
+    try:
+        return subprocess.run(args, env=env, stdin=slave, capture_output=True, text=True, timeout=10)
+    finally:
+        os.close(slave)
+        os.close(master)
+
 
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
@@ -92,12 +105,12 @@ os.execvp(args[0], args)
                 check += '; test (count $OP_TEST_ARRAY) -eq 2; or exit 16'
                 if auth == "service-account":
                     check += '; test "$OP_SERVICE_ACCOUNT_TOKEN" = fake-token; or exit 17'
-                result = subprocess.run(
+                result = run_fish(
                     [FISH, "--no-config", *(["--interactive"] if interactive else []), "-c",
                      f"set -gx OP_TEST_ARRAY one two; source {config}; {check}"],
                     env={**env, **({failure: "1"} if failure else {}),
                          **({"OP_SERVICE_ACCOUNT_TOKEN": "inherited-fake-token"} if auth == "desktop" else {})},
-                    capture_output=True, text=True, timeout=10,
+                    tty=interactive,
                 )
                 assert result.returncode == 0, (hostname, interactive, failure, result.returncode, result.stderr)
                 assert not (root / "injected").exists(), "environment value executed as shell code"
@@ -109,9 +122,12 @@ os.execvp(args[0], args)
                     assert call["service_account"] == (auth == "service-account")
                     assert ("not loaded" in result.stderr) == bool(failure)
         log.unlink(missing_ok=True)
-        traced = subprocess.run(
+        no_tty = run_fish([FISH, "--no-config", "--interactive", "-c",
+                           f"source {config}; not set -q OP_TEST_VALUE"], env)
+        assert no_tty.returncode == 0 and not log.exists()
+        traced = run_fish(
             [FISH, "--no-config", "--interactive", "-c", f"source {config}; not set -q OP_TEST_VALUE"],
-            env={**env, "fish_trace": "1"}, capture_output=True, text=True, timeout=10,
+            env={**env, "fish_trace": "1"}, tty=True,
         )
         assert traced.returncode == 0 and not log.exists()
         print(f"PASS: {hostname} selection, auth, literal values, arrays, failures, reserved names, tracing, automation")

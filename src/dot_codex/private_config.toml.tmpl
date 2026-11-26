@@ -110,11 +110,10 @@ gpt-6-astra = 4
 "gpt-6.1-sol" = 2
 
 [mcp_servers.mcporter]
-command = "/Users/adampaterson/node_modules/.bin/mcporter"
-args = ["--config", "/Users/adampaterson/.mcporter/mcporter.jsonc", "serve", "--stdio"]
+command = "mcporter"
+args = ["--config", {{ joinPath .chezmoi.homeDir ".mcporter/mcporter.jsonc" | quote }}, "serve", "--stdio"]
 
-
-
+{{ if eq .chezmoi.os "darwin" -}}
 [mcp_servers.node_repl]
 args = []
 command = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node_repl"
@@ -144,12 +143,16 @@ args = ["mcp"]
 cwd = "."
 enabled = true
 
+[mcp_servers.buffer]
+command = {{ joinPath .chezmoi.homeDir ".local/bin/codex-buffer-mcp" | quote }}
+{{ end -}}
+
 [mcp_servers.codegraph]
 command = "codegraph"
 args = ["serve", "--mcp"]
 
-[mcp_servers.buffer]
-command = "/Users/adampaterson/.local/bin/codex-buffer-mcp"
+[mcp_servers.tools]
+url = "https://tools.adampaterson.dev/mcp"
 
 [mcp_servers.thrive_content]
 url = "https://dev.thrivegroup.ai/_emdash/api/mcp"

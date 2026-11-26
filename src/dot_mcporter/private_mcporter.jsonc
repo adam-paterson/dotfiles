@@ -2,6 +2,9 @@
   "$schema": "https://raw.githubusercontent.com/openclaw/mcporter/refs/heads/main/mcporter.schema.json",
   "imports": [], // Keep imports empty to ensure servers are implicit
   "mcpServers": {
+    "tools": {
+      "baseUrl": "https://tools.adampaterson.dev/mcp"
+    },
     "codeSearch": {
       "baseUrl": "https://mcp.grep.app"
     },
