@@ -1,0 +1,4 @@
+# Pi CLI tools. Pi installs extensions declared in its settings.json.
+[tools]
+"npm:@earendil-works/pi-coding-agent" = "latest"
+"npm:gentle-pi" = "latest"

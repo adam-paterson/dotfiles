@@ -5,7 +5,6 @@
 auto_install = true
 experimental = true
 minimum_release_age = "0s"
-always_keep_download = false
 always_keep_install = false
 # Keep false for now. The floating registry (mise.jdx.dev/registry/latest.tar.zst)
 # still spells four tools' PyPI backends as `pipx:`, which mise no longer accepts

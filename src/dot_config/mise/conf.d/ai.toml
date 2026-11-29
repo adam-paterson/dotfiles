@@ -10,8 +10,7 @@ claude = "latest"  # Claude Code terminal agent
 "npm:@colbymchenry/codegraph" = "latest"  # Local code index and MCP server; used by mcporter
 "npm:@tobilu/qmd" = "latest"  # Local document search; semantic search downloads models, GPU optional
 
-"cargo:plannotator-tui" = "latest"  # Terminal Markdown annotation and review
-# Pi runtime and extension packages live in pi.toml.
+# Pi CLIs live in pi.toml; Pi installs its own extensions from settings.json.
 # The skills CLI is not mise-managed: the fish `skill` wrapper and
 # `skills-sync` invoke `npx --yes skills@1.9.0` directly, pinned to the CLI
 # version the lockfile workflow was verified against.

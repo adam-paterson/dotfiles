@@ -13,7 +13,7 @@
 # Project automation, analysis, and testing
 ast-grep = "latest"  # Structural code search and rewriting
 just = "latest"  # Project recipe runner
-viteplus = "1.4.0"  # Vite+ web development/build/test toolchain
+viteplus = "1.8.0"  # Vite+ web development/build/test toolchain
 "aqua:direnv/direnv" = "latest"  # Per-directory environment loading
 "aqua:goreleaser/goreleaser" = "latest"  # Build, package, and release automation
 "aqua:nektos/act" = "latest"  # Run GitHub Actions locally; needs a container engine

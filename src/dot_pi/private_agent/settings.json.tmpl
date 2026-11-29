@@ -14,20 +14,19 @@
   "hideThinkingBlock": {{ if .headless }}true{{ else }}false{{ end }},
   "tuiMode": "fullscreen",
   "packages": [
-    "{{ .chezmoi.homeDir }}/.local/share/mise/installs/npm-plannotator-pi-extension/0.29.4/node_modules/@plannotator/pi-extension",
-    "{{ .chezmoi.homeDir }}/.local/share/mise/installs/npm-pi-web-access/0.48.0/node_modules/pi-web-access",
+    "npm:@plannotator/pi-extension@0.29.4",
+    "npm:pi-web-access@0.48.0",
 {{ if .headless }}
-    "{{ .chezmoi.homeDir }}/.local/share/mise/installs/npm-ogulcancelik-pi-minimal-footer/0.1.13/node_modules/@ogulcancelik/pi-minimal-footer",
-    "{{ .chezmoi.homeDir }}/.local/share/mise/installs/npm-dietrichgebert-ponytail/4.10.0/node_modules/@dietrichgebert/ponytail",
+    "npm:@dietrichgebert/ponytail@4.10.0",
 {{ end }}
-    "{{ .chezmoi.homeDir }}/.local/share/mise/installs/npm-pi-intercom/0.19.0/node_modules/pi-intercom",
-    "{{ .chezmoi.homeDir }}/.local/share/mise/installs/npm-pi-subagents/0.90.0/node_modules/pi-subagents",
-    "{{ .chezmoi.homeDir }}/.local/share/mise/installs/npm-juicesharp-rpiv-ask-user-question/2.15.0/node_modules/@juicesharp/rpiv-ask-user-question",
-    "{{ .chezmoi.homeDir }}/.local/share/mise/installs/npm-pi-context-view/0.8.4/node_modules/pi-context-view",
-    "{{ .chezmoi.homeDir }}/.local/share/mise/installs/npm-pi-skill-dollar/0.2.1/node_modules/pi-skill-dollar"{{ if not .headless }},
-    "{{ .chezmoi.homeDir }}/.local/share/mise/installs/npm-pi-lens/4.5.2/node_modules/pi-lens",
-    "{{ .chezmoi.homeDir }}/.local/share/pi-extensions/earendil-works/pi-claude-code/d5b5e04c314d3452d357174d16d10dda34daa2d2",
-    "{{ .chezmoi.homeDir }}/.local/share/pi-extensions/talkto-sh/talkto-plugin/91eee8c61c43a3ec0b48837ac645ffa0ba56ba58"
+    "npm:pi-intercom@0.19.0",
+    "npm:pi-subagents@0.90.0",
+    "npm:@juicesharp/rpiv-ask-user-question@2.15.0",
+    "npm:pi-context-view@0.8.4",
+    "npm:pi-skill-dollar@0.2.1"{{ if not .headless }},
+    "npm:pi-lens@4.5.2",
+    "git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2",
+    "git:github.com/talkto-sh/talkto-plugin@91eee8c61c43a3ec0b48837ac645ffa0ba56ba58"
 {{ end }}
   ],
   "terminal": {

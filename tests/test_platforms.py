@@ -105,29 +105,39 @@ with tempfile.TemporaryDirectory() as directory:
                 assert name not in owners, f"Duplicate {name}: {owners.get(name)} and {path}"
                 owners[name] = path
                 tools[name] = spec
-        profile_extensions = {"npm:@ogulcancelik/pi-minimal-footer", "npm:@dietrichgebert/ponytail", "npm:pi-lens"}
-        expected_extensions = profile_extensions - {"npm:pi-lens"} if headless else {"npm:pi-lens"}
-        assert tools.keys() & profile_extensions == expected_extensions
-        common_tools = {name: spec for name, spec in tools.items() if name not in profile_extensions}
         if shared_tools is None:
-            shared_tools = common_tools
-        assert common_tools == shared_tools, "Only Pi extensions vary by display profile"
+            shared_tools = tools
+        assert tools == shared_tools, "Mise tools should not vary by display profile"
         assert "github:microsoft/apm" not in tools
-        assert tools["op"] == "2.41.1" and tools["pnpm"] == "12.15.0"
-        assert tools["npm:@github/copilot-language-server"] == "1.565.3"
+        assert tools["op"] == "2.42.0" and tools["pnpm"] == "12.23.0"
+        assert tools["npm:@github/copilot-language-server"] == "1.575.0"
         assert tools["npm:@opencode/cli"]["version"] == "latest" and "opencode" not in tools
-        assert tools["cargo:plannotator-tui"] == "latest"
-        assert tools["oxlint"] == "1.90.0" and tools["viteplus"] == "1.4.0"
-        for name in ["npm:gentle-pi", "cargo:plannotator-tui", "npm:@colbymchenry/codegraph",
+        assert "cargo:plannotator-tui" not in tools
+        assert tools["oxlint"] == "1.95.0" and tools["viteplus"] == "1.8.0"
+        for name in ["npm:gentle-pi", "npm:@colbymchenry/codegraph",
                      "npm:@doist/todoist-cli", "oxlint", "pipx:sqlfluff", "viteplus",
                      "npm:mcporter", "npm:@caveman-ai/cli"]:
             assert name in tools, (hostname, name)
         assert tools["cloc"]["platforms"]["linux-arm64"]["asset_pattern"] == "cloc-{{ version }}.pl"
         pi = json.loads(run("cat", str(home / ".pi/agent/settings.json")))
-        version = tools["npm:@plannotator/pi-extension"]["version"]
-        extension = home / f".local/share/mise/installs/npm-plannotator-pi-extension/{version}/node_modules/@plannotator/pi-extension"
-        assert str(extension) in pi["packages"] and "npm:@plannotator/pi-extension" not in pi["packages"]
-        assert not any("pi-mcp-adapter" in package for package in pi["packages"])
+        shared_packages = {
+            "npm:@plannotator/pi-extension@0.29.4", "npm:pi-web-access@0.48.0",
+            "npm:pi-intercom@0.19.0", "npm:pi-subagents@0.90.0",
+            "npm:@juicesharp/rpiv-ask-user-question@2.15.0", "npm:pi-context-view@0.8.4",
+            "npm:pi-skill-dollar@0.2.1",
+        }
+        profile_packages = (
+            {"npm:@dietrichgebert/ponytail@4.10.0"}
+            if headless else {
+                "npm:pi-lens@4.5.2",
+                "git:github.com/earendil-works/pi-claude-code@d5b5e04c314d3452d357174d16d10dda34daa2d2",
+                "git:github.com/talkto-sh/talkto-plugin@91eee8c61c43a3ec0b48837ac645ffa0ba56ba58",
+            }
+        )
+        expected_packages = shared_packages | profile_packages
+        assert set(pi["packages"]) == expected_packages
+        assert len(pi["packages"]) == len(expected_packages)
+        assert not (tools.keys() & {package.rsplit("@", 1)[0] for package in expected_packages})
         if headless:
             assert not pi["subagents"].get("disableBuiltins", False)
             assert len(pi["subagents"]["agentOverrides"]) == 8

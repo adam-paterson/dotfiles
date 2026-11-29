@@ -13,3 +13,6 @@ if command -v gh >/dev/null 2>&1; then
     export GITHUB_TOKEN
 fi
 mise install
+# Agent CLIs track "latest"; `mise install` alone never moves an existing install.
+mise upgrade claude aqua:openai/codex npm:@opencode/cli npm:mcporter \
+    npm:@earendil-works/pi-coding-agent npm:gentle-pi

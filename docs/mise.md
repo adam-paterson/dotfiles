@@ -13,6 +13,7 @@ declaration. These files are plain TOML, not chezmoi templates.
 | `infrastructure.toml` | Cloud, SSH, Kubernetes, and Terraform tools |
 | `languages.toml` | Language servers, compilers, parsers, formatters, and linters |
 | `media.toml` | Document, image, and diagram conversion/rendering |
+| `pi.toml` | Pi and Gentle Pi executables (not Pi extensions) |
 | `runtimes.toml` | Language runtimes, toolchains, and package managers |
 | `security.toml` | 1Password and file encryption |
 
@@ -61,11 +62,29 @@ Zoxide's interactive mode, even though Television provides another fuzzy finder.
   Python selection remains unchanged. Both hosts use mise `2026.10.18`, which
   supports this per-tool interpreter setting and the current Oxlint release tags.
 - Other version pins and tool options remain unchanged, including Cloc's platform
-  assets, Azure's postinstall command, and Plannotator's narrow trust exception.
-- Mise owns the Plannotator Pi extension installation. Pi references its existing
-  `latest/node_modules/@plannotator/pi-extension` directory rather than requesting
-  a second npm installation. This uses the default mise data directory already
-  used by both machines. Agent model settings are unchanged by this cleanup.
+  assets and Azure's postinstall command.
+
+### Pi extensions
+
+Chezmoi syncs the pinned `packages` list in
+[`settings.json.tmpl`](../src/dot_pi/private_agent/settings.json.tmpl), including
+its desktop/headless split. Pi installs and loads those packages locally; mise
+only installs the CLI tools. Loading Plannotator from a mise path **and** an npm
+source registered its tools and `--plan` flag twice. Don't add an extension to
+both managers or reference the old installation paths.
+
+After applying the dotfiles, start `pi` online once so it can install missing
+packages and reconcile npm versions. Run `pi update --extensions` if migrating
+with existing Pi git checkouts or after changing a git revision: Pi 1.7 does not
+check an existing git checkout's revision on ordinary startup. Existing mise and
+custom git installs no longer load; there's no need to delete them to migrate.
+
+Edit pins in the template and commit them to sync changes across machines.
+`pi install` and `pi remove` in global scope change the local settings only;
+chezmoi will overwrite that list on the next apply. Use `pi -e <source>` for a
+one-off trial. Don't sync Pi's npm/git caches, credentials, or sessions.
+If startup is blocked, `pi --offline --no-extensions` bypasses plugin loading
+and automatic startup network operations.
 
 `chezmoi apply` runs the existing `mise install` hook. A config-only review can
 exclude scripts; it does not establish that every package installs or runs on
@@ -78,7 +97,7 @@ use disposable HOME, data, cache, and state directories for parser checks.
 Run `python3 tests/test_platforms.py`. It renders all domain files for Linux and
 macOS GUI/headless profiles, rejects duplicate declarations, and checks that
 the CLI inventory and pinned options agree. It also checks SQLFluff configuration
-availability and Pi's use of the mise-owned extension.
+availability and Pi's pinned package lists, without duplicate mise declarations.
 
 Neovim's TypeScript language server prefers a usable workspace JS SDK and falls
 back to the editor-owned SDK shared with Astro. Mise's TypeScript 7 compiler
@@ -92,7 +111,6 @@ metadata, and upstream package documentation. This was not an execution test
 of all packages. Relevant distinctions are documented upstream:
 
 - [Plannotator remote review](https://github.com/backnotprop/plannotator#remote--ssh--devcontainer)
-- [Plannotator TUI](https://crates.io/crates/plannotator-tui)
 - [Gentle Shell](https://github.com/Gentleman-Programming/gentle-shell)
 - [Todoist authentication](https://github.com/Doist/todoist-cli#authentication)
 - [QMD CPU and GPU operation](https://github.com/tobi/qmd)
