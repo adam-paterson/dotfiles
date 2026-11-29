@@ -1,0 +1,6 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Managed keys win; keys Pi writes itself (changelog state) survive. */ -}}
+{{- $live := dict -}}
+{{- if .chezmoi.stdin -}}{{- $live = fromJson .chezmoi.stdin -}}{{- end -}}
+{{- $managed := includeTemplate "pi-settings.json" . | fromJson -}}
+{{- merge $managed $live | toPrettyJson "  " }}

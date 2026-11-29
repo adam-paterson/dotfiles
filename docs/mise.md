@@ -67,8 +67,9 @@ Zoxide's interactive mode, even though Television provides another fuzzy finder.
 ### Pi extensions
 
 Chezmoi syncs the pinned `packages` list in
-[`settings.json.tmpl`](../src/dot_pi/private_agent/settings.json.tmpl), including
-its desktop/headless split. Pi installs and loads those packages locally; mise
+[`pi-settings.json`](../src/.chezmoitemplates/pi-settings.json), including
+its desktop/headless split. A `modify_` template merges it over the live file:
+managed keys win, keys Pi writes itself (changelog versions) are kept. Pi installs and loads those packages locally; mise
 only installs the CLI tools. Loading Plannotator from a mise path **and** an npm
 source registered its tools and `--plan` flag twice. Don't add an extension to
 both managers or reference the old installation paths.

@@ -1,0 +1,10 @@
+[tasks.hermes-install]
+description = "Install the pinned Hermes Agent CLI from upstream"
+tools = { uv = "latest" }
+run = '''
+set -eu
+installer=$(mktemp)
+trap 'rm -f "$installer"' EXIT
+curl --fail --silent --show-error --location https://raw.githubusercontent.com/NousResearch/hermes-agent/caafe5389ae585ef77387a962aee05b1bcf17029/scripts/install.sh --output "$installer"
+bash "$installer" --commit caafe5389ae585ef77387a962aee05b1bcf17029 --non-interactive --skip-browser --skip-computer-use
+'''

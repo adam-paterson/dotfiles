@@ -14,7 +14,7 @@ with tempfile.TemporaryDirectory() as directory:
     source.mkdir()
     shutil.copy(SOURCE / ".chezmoiignore", source)
     shutil.copy(SOURCE / ".chezmoiremove", source)
-    for name in [".chezmoidata", "dot_config/aerospace", "dot_config/private_fish", "dot_config/ghostty",
+    for name in [".chezmoidata", ".chezmoitemplates", "dot_config/aerospace", "dot_config/private_fish", "dot_config/ghostty",
                  "dot_config/tableplus",
                  "dot_config/herdr", "dot_config/mise", "dot_config/git", "dot_config/sqlfluff",
                  "dot_pi", "private_dot_homebrew"]:
@@ -120,6 +120,13 @@ with tempfile.TemporaryDirectory() as directory:
             assert name in tools, (hostname, name)
         assert tools["cloc"]["platforms"]["linux-arm64"]["asset_pattern"] == "cloc-{{ version }}.pl"
         pi = json.loads(run("cat", str(home / ".pi/agent/settings.json")))
+        live = home / ".pi/agent/settings.json"
+        live.parent.mkdir(parents=True, exist_ok=True)
+        live.write_text(json.dumps({"lastChangelogVersion": "9.9.9", "packages": ["npm:stale"]}))
+        merged = json.loads(run("cat", str(live)))
+        assert merged["lastChangelogVersion"] == "9.9.9", "Keep keys Pi writes itself"
+        assert merged["packages"] == pi["packages"], "Managed package list wins"
+        live.unlink()
         shared_packages = {
             "npm:@plannotator/pi-extension@0.29.4", "npm:pi-web-access@0.48.0",
             "npm:pi-intercom@0.19.0", "npm:pi-subagents@0.90.0",
