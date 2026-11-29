@@ -113,7 +113,7 @@ with tempfile.TemporaryDirectory() as directory:
         assert tools["npm:@github/copilot-language-server"] == "1.575.0"
         assert tools["npm:@opencode/cli"]["version"] == "latest" and "opencode" not in tools
         assert "cargo:plannotator-tui" not in tools
-        assert tools["oxlint"] == "1.95.0" and tools["viteplus"] == "1.8.0"
+        assert tools["oxlint"] == "1.95.0" and tools["viteplus"] == "1.4.0"
         for name in ["npm:gentle-pi", "npm:@colbymchenry/codegraph",
                      "npm:@doist/todoist-cli", "oxlint", "pipx:sqlfluff", "viteplus",
                      "npm:mcporter", "npm:@caveman-ai/cli"]:
