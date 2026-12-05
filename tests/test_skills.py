@@ -50,9 +50,13 @@ with tempfile.TemporaryDirectory() as directory:
     )
     npx.chmod(0o755)
 
-    # Fake chezmoi: reports the vendored skill as managed so pruning skips it.
+    # Fake chezmoi: reports vendored skills (both directory and nested file entries) so pruning skips them.
     chezmoi = local_bin / "chezmoi"
-    chezmoi.write_text('#!/bin/sh\necho "$HOME/.agents/skills/vendored-skill"\n')
+    chezmoi.write_text(
+        '#!/bin/sh\n'
+        'echo "$HOME/.agents/skills/vendored-skill"\n'
+        'echo "$HOME/.agents/skills/vendored-nested/SKILL.md"\n'
+    )
     chezmoi.chmod(0o755)
 
     env = {**os.environ, "HOME": str(home)}
@@ -86,11 +90,14 @@ with tempfile.TemporaryDirectory() as directory:
     (home / ".agents/skills/stray-skill/SKILL.md").write_text("stray\n")
     (home / ".agents/skills/vendored-skill").mkdir()
     (home / ".agents/skills/vendored-skill/SKILL.md").write_text("vendored\n")
+    (home / ".agents/skills/vendored-nested").mkdir()
+    (home / ".agents/skills/vendored-nested/SKILL.md").write_text("vendored nested\n")
     result = subprocess.run([str(SYNC)], env=env, capture_output=True, text=True)
     assert result.returncode == 0, result.stderr
     assert (home / ".agents/skills/stray-skill/SKILL.md").exists()
     assert (home / ".agents/skills/vendored-skill/SKILL.md").exists()
-    assert "stray-skill" in result.stdout and "vendored-skill" not in result.stdout
+    assert (home / ".agents/skills/vendored-nested/SKILL.md").exists()
+    assert "stray-skill" in result.stdout and "vendored-skill" not in result.stdout and "vendored-nested" not in result.stdout
 
     # Armed: untracked directories go; chezmoi-managed ones stay.
     (home / ".agents/.skills-prune-armed").touch()
@@ -98,6 +105,7 @@ with tempfile.TemporaryDirectory() as directory:
     assert result.returncode == 0, result.stderr
     assert not (home / ".agents/skills/stray-skill").exists()
     assert (home / ".agents/skills/vendored-skill/SKILL.md").exists()
+    assert (home / ".agents/skills/vendored-nested/SKILL.md").exists()
     assert "Pruned stray-skill" in result.stdout
 
     # SKILLS_PRUNE=0 skips pruning entirely.

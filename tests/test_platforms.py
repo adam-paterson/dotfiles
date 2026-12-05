@@ -17,8 +17,10 @@ with tempfile.TemporaryDirectory() as directory:
     for name in [".chezmoidata", ".chezmoitemplates", "dot_config/aerospace", "dot_config/private_fish", "dot_config/ghostty",
                  "dot_config/tableplus",
                  "dot_config/herdr", "dot_config/mise", "dot_config/git", "dot_config/sqlfluff",
-                 "dot_pi", "private_dot_homebrew"]:
+                 "dot_agents", "dot_claude", "dot_pi", "private_dot_homebrew"]:
         shutil.copytree(SOURCE / name, source / name)
+    (source / "dot_codex").mkdir()
+    shutil.copy(SOURCE / "dot_codex/symlink_AGENTS.md.tmpl", source / "dot_codex/symlink_AGENTS.md.tmpl")
     # Accidental captures must stay ignored even if they reappear in the source.
     for name in ["dot_config/borders/executable_bordersrc", "dot_config/private_spotatui/private_config.yml"]:
         path = source / name
@@ -89,8 +91,12 @@ with tempfile.TemporaryDirectory() as directory:
             assert (path in managed) == (not headless), (hostname, path)
         for path in [".config/herdr/config.toml", ".config/mise/conf.d/cli.toml",
                      ".config/mise/conf.d/editors.toml", ".config/mise/conf.d/languages.toml",
-                     ".config/sqlfluff/.sqlfluff"]:
+                     ".config/sqlfluff/.sqlfluff", ".agents/AGENTS.md", ".agents/orchestration.md",
+                     ".claude/CLAUDE.md", ".codex/AGENTS.md", ".pi/agent/AGENTS.md"]:
             assert path in managed, (hostname, path)
+        for link in [".claude/CLAUDE.md", ".codex/AGENTS.md", ".pi/agent/AGENTS.md"]:
+            run("apply", "--no-tty", "--parent-dirs", "--exclude=scripts", str(home / link))
+            assert os.readlink(home / link) == str(home / ".agents/AGENTS.md"), (hostname, link)
         sounds = tomllib.loads(run("cat", str(home / ".config/herdr/config.toml")))["ui"]["sound"]
         assert sounds["enabled"] == (not headless)
         assert (".config/herdr/request.mp3" in managed) == (not headless)

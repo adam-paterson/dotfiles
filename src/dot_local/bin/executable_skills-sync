@@ -47,8 +47,8 @@ managed = subprocess.run(
 if managed.returncode != 0:
     sys.exit("prune skipped: chezmoi managed failed: " + managed.stderr.strip())
 prefix = str(agents / "skills") + "/"
-vendored = {path[len(prefix):] for path in managed.stdout.splitlines()
-            if path.startswith(prefix)}
+vendored = {Path(path[len(prefix):]).parts[0] for path in managed.stdout.splitlines()
+            if path.startswith(prefix) and Path(path[len(prefix):]).parts}
 
 existing = {p.name for p in (agents / "skills").iterdir() if p.is_dir()}
 candidates = sorted(existing - tracked - vendored)

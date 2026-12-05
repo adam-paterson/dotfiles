@@ -182,13 +182,6 @@
       "skillPath": "skills/software/changelog/SKILL.md",
       "computedHash": "b98173ba0c624f92097b94d9be15c3978623f8b8e4cf51a1d8c75fcde4318e3a"
     },
-    "chezmoi-workflows": {
-      "source": "terrylica/cc-skills",
-      "commit": "0c6988dd9fd5ae60143ee700f5e0e4b4ef1ff6d4",
-      "sourceType": "github",
-      "skillPath": "plugins/dotfiles-tools/skills/chezmoi-workflows/SKILL.md",
-      "computedHash": "e77b73a457e7c8c85ad7ae75eebdd9bb8ee6446e11bddff5daa48bfbcbc81aff"
-    },
     "chief-of-staff": {
       "source": "mattpocock/skills",
       "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
@@ -558,13 +551,6 @@
       "skillPath": "pstack/skills/make-bot-ui/SKILL.md",
       "computedHash": "8f32748333369065a97d536e463ffbf40c6c908c32ad3ac342f8337fdef45914"
     },
-    "mcporter": {
-      "source": "steipete/clawdis",
-      "commit": "9903773c4da39eddddf8bc40ff954fad311e1feb",
-      "sourceType": "github",
-      "skillPath": "skills/mcporter/SKILL.md",
-      "computedHash": "c98c709513c81011bd861f98fc57568b499f4d035f213b9ddde400d85eb065e1"
-    },
     "microsoft-foundry": {
       "source": "microsoft/azure-skills",
       "commit": "9dcc945219f914ddec6d807798c9502b10cf00fa",
@@ -873,14 +859,6 @@
       "skillPath": "pstack/skills/recall/SKILL.md",
       "computedHash": "8e6788a97b3cf8081d43f88834c00143883b1bc51aaa1c1add20c7a21a3ee97e"
     },
-    "reflect": {
-      "source": "cursor/plugins",
-      "ref": "c5149ef275fa7be41e3ffe5e79c8fc16efcaeedc",
-      "commit": "c5149ef275fa7be41e3ffe5e79c8fc16efcaeedc",
-      "sourceType": "github",
-      "skillPath": "pstack/skills/reflect/SKILL.md",
-      "computedHash": "9c52cfc7da8c70ac85a3acb023f703547a6cef2e2c773ead8b94b42afde0c70f"
-    },
     "release-readiness": {
       "source": "adam-paterson/skills",
       "commit": "fb7014924e6cbcddc3a16c1732d274047f415ca2",
@@ -908,13 +886,6 @@
       "sourceType": "github",
       "skillPath": "skills/engineering/research/SKILL.md",
       "computedHash": "7662666af51f8b1672ed7d88360d4b82656da21bb7b11c49e956eeb3036b85d5"
-    },
-    "retro": {
-      "source": "mattpocock/skills",
-      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
-      "sourceType": "github",
-      "skillPath": "skills/engineering/retro/SKILL.md",
-      "computedHash": "e260aefb7b75b3548a3ee9883afbf8808e521f2e86feec92399617894f83b7c2"
     },
     "revisit-plan": {
       "source": "adam-paterson/skills",
@@ -1074,14 +1045,6 @@
       "skillPath": "skills/productivity/stress-test/SKILL.md",
       "computedHash": "663e5d76785b396a4429ca27db19bd6f571f170d9218577cce8c9757050ec51d"
     },
-    "swarm": {
-      "source": "cursor/plugins",
-      "ref": "c5149ef275fa7be41e3ffe5e79c8fc16efcaeedc",
-      "commit": "c5149ef275fa7be41e3ffe5e79c8fc16efcaeedc",
-      "sourceType": "github",
-      "skillPath": "pstack/skills/swarm/SKILL.md",
-      "computedHash": "b5e6e44e275cfa944ab27e431037992343849fc7aae5f4f5fedb4c1c66200cf2"
-    },
     "tdd": {
       "source": "mattpocock/skills",
       "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
@@ -1218,13 +1181,6 @@
       "sourceType": "github",
       "skillPath": "skills/in-progress/writing-beats/SKILL.md",
       "computedHash": "5af3ce4383f995c76a4780b3d3029af8e9c69aa1a44d57a6c8bc13a820836b8a"
-    },
-    "writing-for-agents": {
-      "source": "mattpocock/skills",
-      "commit": "5863806dd4e15c63174bee4e7515a4256792ecfa",
-      "sourceType": "github",
-      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
-      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca"
     },
     "writing-fragments": {
       "source": "mattpocock/skills",
