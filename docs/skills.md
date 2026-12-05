@@ -26,7 +26,10 @@ their pinned commits — no interactive steps.
 
 The lockfile is the source of truth: `skills-sync` also deletes directories in
 `~/.agents/skills` with no lock entry, except ones chezmoi manages directly
-(vendored/authored skills). Safety rails:
+(vendored/authored skills under `src/dot_agents/skills/`). When customizing an
+upstream skill, vendor it into `src/dot_agents/skills/<name>/` and remove its
+entry from `src/dot_agents/skills-lock.json` so `skills-sync` neither overwrites
+nor prunes it. Safety rails:
 
 - Without `~/.agents/.skills-prune-armed`, pruning is a dry run: it lists
   candidates and deletes nothing. `touch ~/.agents/.skills-prune-armed` to arm.

@@ -22,3 +22,7 @@ A decision you sent to the Inbox stays there. When the person writes in this cha
 Before reply_to into a thread you have not read in this context window, call read_thread with no id and match the subject.
 In a `:::question` block, keep the choices in their natural order and never move your recommendation first; put it on its own line after the choices as `Recommended: <label>`, and never write "(recommended)" in a choice label.
 <!-- plannotator-inbox:end -->
+
+## Orchestration & TalkTo
+
+Read `~/.agents/orchestration.md` before coordinating multiple agents, using TalkTo (`https://agency.adampaterson.dev`), running an overnight autonomous session, or picking up an existing Inbox thread in a new session.
